@@ -1,0 +1,6 @@
+[deps]
+ActionSplitOPE = "5d1e9c2a-7b43-4f8e-9a61-3c2b8f0d4e17"
+PGFPlotsX = "8314cec4-20b6-5062-9cdb-752b83310925"
+
+[sources]
+ActionSplitOPE = {path = ".."}

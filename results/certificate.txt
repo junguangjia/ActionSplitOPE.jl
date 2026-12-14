@@ -1,0 +1,16 @@
+Fisher information about V(always credit), steering   : slope in λ near 0 = 1.994
+Fisher information about V(always credit), no steering: slope in λ near 0 = 4.000
+
+Rank certificate, steering (3-windows, exact rationals):
+  parameters incl. λ: 9   rank J0 = 7
+  rank [J0 0; J1 J0] = 16   (order 2 needs 16)  -> order 2 CERTIFIED
+  rank of the 3-block matrix = 25   (order ≤ 3 needs 25)
+  V(always credit) identified at λ = 0? no   V(always credit) - V(never credit) identified at λ = 0? no
+  V(always credit) = 0.6954   V(never credit) = 0.2735
+
+Rank certificate, no steering (3-windows, exact rationals):
+  parameters incl. λ: 8   rank J0 = 4
+  rank [J0 0; J1 J0] = 10   (order 2 needs 12)  -> order 2 not certified
+  rank of the 3-block matrix = 18   (order ≤ 3 needs 18)
+  V(always credit) identified at λ = 0? no   V(always credit) - V(never credit) identified at λ = 0? no
+  V(always credit) = 0.5044   V(never credit) = 0.4822

@@ -1,0 +1,21 @@
+# Test system: a support agent answers each customer with a standard reply (action 0) or a credit (action 1).
+# The customer's mood (calm or angry) is hidden. Outcome r = 1 if the issue is resolved.
+# Letters are x = (a, r). The agent's own behavior b(a | mood) was measured from the LLM probe in
+# data/agent_probe.csv (see scripts/agent_rates.jl); the outcome and mood dynamics below are designed.
+
+states = ["calm", "angry"]
+
+# P(credit | mood): the agent's credit rate mixed with 10% uniform exploration, .05 + .9 * rate
+b_action1 = [0.0565, 0.9265000000000001]
+
+# P(resolved | mood, action), one row per mood, columns (standard reply, credit)
+mu = [[0.7537289958219293, 0.7431034610579199],
+      [0.20865487458244936, 0.2639104914422061]]
+
+# law of a redrawn mood (calm, angry) after each action
+pi_after_action0 = [0.11898661014248642, 0.8810133898575137]
+pi_after_action1 = [0.9003667675250017, 0.0996332324749984]
+
+# At λ = 0 the point (G F, π_a' G⁻¹) has the same log law but a different best policy (non-identification witness)
+witness_G = [[0.910125861453179, 0.08987413854682098],
+             [0.036107442859104784, 0.9638925571408952]]

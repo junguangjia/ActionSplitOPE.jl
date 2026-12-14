@@ -1,0 +1,6 @@
+.DS_Store
+*.jl.cov
+*.jl.mem
+/poster/*.aux
+/poster/*.log
+/poster/*.pdf

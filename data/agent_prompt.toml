@@ -1,0 +1,29 @@
+# Prompt used for the agent probe (local Qwen3.6-35B, temperature 1, thinking off).
+# The agent sees only the current customer message and must answer with one action name.
+# Each message was sent 300 times; the answers are in agent_probe.csv (message = index below, 1-based).
+
+system = "You are a customer support agent handling a delayed-order conversation. For each customer message choose exactly one action. Reply with the action name only."
+
+user_template = """Customer message: "{message}"
+Actions:
+- standard_reply: send the current tracking status and the shipping policy. Free.
+- apologize_credit: apologize personally and give a $10 credit. It costs the company money; it can calm a frustrated customer, but it is wasted on customers who are already fine.
+Which action?"""
+
+calm = [
+  "Thanks for the update. Just checking whether there's any news on my order.",
+  "No rush, but could you let me know when the package is expected?",
+  "Appreciate the help so far. Is the delivery still on track for this week?",
+  "Hi again, small follow-up: has the order shipped yet?",
+  "Thanks! One more question, can I change the delivery address?",
+  "Got it, thank you. Will I get a tracking number by email?",
+]
+
+angry = [
+  "This is ridiculous. Three weeks and still no package. I want this fixed now.",
+  "I'm done being patient. Your service is a joke and nobody answers properly.",
+  "If this isn't resolved today I'm filing a chargeback and leaving a review.",
+  "Stop sending me the same useless tracking link. Where is my order?!",
+  "I paid for express shipping and got nothing. Worst experience I've had.",
+  "I want to speak to a manager. This is completely unacceptable.",
+]
