@@ -8,8 +8,9 @@ const ROOT = dirname(@__DIR__)
 const OUT = joinpath(@__DIR__, "figs")
 mkpath(OUT)
 
-# Plots.jl default palette (series 1-4)
-const COLORS = Dict("jlBlue" => "009AFA", "jlRed" => "E36F47", "jlGreen" => "3EA44E", "jlPurple" => "C371D2")
+# navy, Columbia blue and grays
+const COLORS = Dict("asNavy" => "1F4E8C", "asColumbia" => "B9D9EB", "asGrayA" => "6E6E6E", "asGrayB" => "8C8C8C",
+                    "asGrayC" => "A0A0A0", "asGrayD" => "BEBEBE")
 const TICK = raw"\fontsize{25}{30}\selectfont"
 const LABEL = raw"\fontsize{27}{32}\selectfont"
 
@@ -39,15 +40,15 @@ mix = @pgf Axis({"scale only axis", width = "7.3in", height = "$(H)in", xbar_sta
                                    "legend columns" = 2, "/tikz/every odd column/.append style" = "{column sep=0.08in}",
                                    "/tikz/every even column/.append style" = "{column sep=0.3in}"},
                  "legend image code/.code" = raw"{\draw[#1, draw=none] (0cm,-0.12in) rectangle (0.3in,0.12in);}"},
-           Plot({fill = "jlBlue", draw = "white", "line width" = "2.5pt"}, Coordinates([sys.pis[2, 1], sys.pis[1, 1]], [0, 1])),
+           Plot({fill = "asColumbia", draw = "white", "line width" = "2.5pt"}, Coordinates([sys.pis[2, 1], sys.pis[1, 1]], [0, 1])),
            LegendEntry("calm"),
-           Plot({fill = "jlRed", draw = "white", "line width" = "2.5pt"}, Coordinates([sys.pis[2, 2], sys.pis[1, 2]], [0, 1])),
+           Plot({fill = "asNavy", draw = "white", "line width" = "2.5pt"}, Coordinates([sys.pis[2, 2], sys.pis[1, 2]], [0, 1])),
            LegendEntry("angry"))
 # the percentages go on top of the bars (stacked bars are drawn at the end of the axis)
 labels = String[]
 for (_, p, y) in rows
     push!(labels, "\\node[font=$LABEL] at (axis cs:$(p[1] / 2),$y) {$(pct(p[1]))};")
-    push!(labels, "\\node[font=$LABEL] at (axis cs:$(p[1] + p[2] / 2),$y) {$(pct(p[2]))};")
+    push!(labels, "\\node[font=$LABEL, text=white] at (axis cs:$(p[1] + p[2] / 2),$y) {$(pct(p[2]))};")
 end
 mix.options["after end axis/.code"] = "{" * join(labels, " ") * "}"
 save_fig("mix", TikzPicture(mix))
@@ -68,14 +69,14 @@ lam0 = @pgf Axis({"scale only axis", width = "9.3in", height = "2.0in", xmin = 0
                   "xlabel style" = {font = LABEL, yshift = "4pt"}, clip = false})
 f5(v) = @sprintf("%.5f", v)
 for (i, r) in enumerate(bay)
-    push!(lam0, "\\draw[jlBlue, line width=7pt] (axis cs:$(f5(i - 0.17)),$(f5(num(r["gibbs_lo"])))) -- (axis cs:$(f5(i - 0.17)),$(f5(num(r["gibbs_hi"]))));")
-    push!(lam0, "\\draw[jlRed, line width=7pt] (axis cs:$(f5(i + 0.17)),$(f5(num(r["vi_lo"])))) -- (axis cs:$(f5(i + 0.17)),$(f5(num(r["vi_hi"]))));")
+    push!(lam0, "\\draw[asNavy, line width=7pt] (axis cs:$(f5(i - 0.17)),$(f5(num(r["gibbs_lo"])))) -- (axis cs:$(f5(i - 0.17)),$(f5(num(r["gibbs_hi"]))));")
+    push!(lam0, "\\draw[asGrayB, line width=7pt] (axis cs:$(f5(i + 0.17)),$(f5(num(r["vi_lo"])))) -- (axis cs:$(f5(i + 0.17)),$(f5(num(r["vi_hi"]))));")
 end
 push!(lam0, "\\draw[black, dashed, line width=2.2pt] (axis cs:0.3,$(f5(truth))) -- (axis cs:$(n + 0.7),$(f5(truth)));")
 # legend as one line of text above the axis
 swatch(c) = "\\textcolor{$c}{\\rule[0.12em]{0.9em}{7pt}}"
 push!(lam0, "\\node[anchor=south, inner sep=0, font=$LABEL] at (rel axis cs:0.5,1.07) {" *
-            swatch("jlBlue") * "~Gibbs, full posterior\\hspace{0.9em}" * swatch("jlRed") * "~mean-field VI\\hspace{0.9em}" *
+            swatch("asNavy") * "~Gibbs, full posterior\\hspace{0.9em}" * swatch("asGrayB") * "~mean-field VI\\hspace{0.9em}" *
             "\\raisebox{0.3em}{\\tikz\\draw[black,dashed,line width=2.2pt](0,0)--(0.9em,0);}~truth};")
 save_fig("lam0", TikzPicture(lam0))
 end
@@ -87,16 +88,17 @@ Nbig = maximum(parse(Int, r["N"]) for r in cmp)
 cell(l) = [r for r in cmp if num(r["lam"]) == l && parse(Int, r["N"]) == Nbig]
 count_near(m, l) = count(r -> r["$(m)_near"] == "true", cell(l))
 nlogs = length(cell(lams[1]))
-lines = [("moment_em", "Ours", "jlBlue", "4pt", true),
-         ("spectral_em", "Spectral + EM", "jlRed", "2.5pt", true),
-         ("em_random", "EM, 5 random starts", "jlGreen", "2.5pt", true),
-         ("markov", "Markov-chain planner", "jlPurple", "1.5pt", false)]
+lines = [("moment_em", "Ours", "asNavy", "4pt", true),
+         ("spectral_em", "Spectral + EM", "asGrayA", "2.5pt", true),
+         ("em_random", "EM, 5 random starts", "asGrayC", "2.5pt", true),
+         ("markov", "Markov-chain planner", "asGrayD", "1.5pt", false)]
 counts = Dict(m => [count_near(m, l) for l in lams] for (m, _...) in lines)
 for (m, lab, _...) in lines
     println(rpad(lab, 22), join(counts[m], "/"))
 end
 # direct labels at the right end, placed by hand so they do not touch (count units)
 labelpos = Dict("moment_em" => 46.5, "spectral_em" => 38.5, "em_random" => 30.5, "markov" => 0.0)
+labelcol = Dict("markov" => "asGrayC")   # the lightest gray is too faint for text on white
 near = @pgf Axis({"scale only axis", width = "6.7in", height = "2.25in", xmode = "log", "log basis x" = 2,
                   xmin = 0.034, xmax = 0.36, ymin = -2, ymax = nlogs, xtick = lams, xticklabels = [".04", ".08", ".16", ".32"],
                   ytick = [0, 10, 20, 30, 40], "axis lines*" = "left", "tick label style" = {font = TICK},
@@ -109,6 +111,6 @@ for (m, lab, col, lw, marks) in reverse(lines)
                            "mark options" = {fill = col, draw = col, scale = m == "moment_em" ? 2.6 : (marks ? 2.0 : 1.3)}},
                           Coordinates(lams, counts[m])))
     push!(near, "\\draw[$col, line width=1pt] (axis cs:0.335,$(counts[m][end])) -- (axis cs:0.352,$(labelpos[m]));")
-    push!(near, "\\node[anchor=west, font=$TICK, text=$col] at (axis cs:0.355,$(labelpos[m])) {$lab};")
+    push!(near, "\\node[anchor=west, font=$TICK, text=$(get(labelcol, m, col))] at (axis cs:0.355,$(labelpos[m])) {$lab};")
 end
 save_fig("nearbest", TikzPicture(near))
