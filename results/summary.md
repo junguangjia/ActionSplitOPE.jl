@@ -35,6 +35,21 @@ The Markov-chain planner picks the worst policy (never credit) in 400/400 logs.
 λ = 0.16: moment fit 0.069, spectral 0.096, ratio 1.38
 λ = 0.32: moment fit 0.085, spectral 0.123, ratio 1.43
 
+## Box's loop: lag-2 predictive check, logs out of 40 with p < .05
+
+| λ | N | Markov-chain reading rejected | fitted hidden-state model rejected |
+|---|---|---|---|
+| 0.0 | 20000 | 2 | 2 |
+| 0.0 | 80000 | 2 | 1 |
+| 0.04 | 20000 | 5 | 0 |
+| 0.04 | 80000 | 15 | 1 |
+| 0.08 | 20000 | 10 | 2 |
+| 0.08 | 80000 | 37 | 0 |
+| 0.16 | 20000 | 17 | 0 |
+| 0.16 | 80000 | 40 | 1 |
+| 0.32 | 20000 | 14 | 1 |
+| 0.32 | 80000 | 40 | 2 |
+
 Log-likelihood, ours minus random-start EM (λ > 0): ≥ −1 nat in 320/320 logs, median 0.90.
 
 ## λ = 0: 90% interval for V(always credit)

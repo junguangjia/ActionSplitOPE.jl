@@ -52,6 +52,16 @@ end
     @test abs(split_rhat(randn(Xoshiro(6), 4, 1000)) - 1) < 0.02
 end
 
+@testset "predictive checks" begin
+    # a true first-order chain has no lag-2 dependence; a long log with a persistent hidden state has
+    P = [0.7 0.1 0.1 0.1; 0.2 0.5 0.2 0.1; 0.1 0.1 0.6 0.2; 0.25 0.25 0.25 0.25]
+    xm = ActionSplitOPE.simulate_markov(Xoshiro(7), P, 1, 20_000)
+    @test lag2_ppc(Xoshiro(8), xm; reps = 50) > 0.05
+    x = simulate(Xoshiro(9), sys.pis, sys.F, 0.16, 80_000)
+    @test lag2_ppc(Xoshiro(10), x; reps = 50) < 0.05
+    @test hmm_ppc(Xoshiro(11), x, sys.pis, sys.F, 0.16; reps = 50) > 0.05
+end
+
 @testset "exact checks" begin
     @test Float64(limit_denominator(0.11898661014248642)) ≈ 0.11898661013306402 atol = 1e-17
     c = rank_certificate(sys; steer = true)

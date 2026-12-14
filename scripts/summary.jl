@@ -54,6 +54,15 @@ if isfile(cmp)
         a = median(err(r, "moment") for r in cell(l, big)); b = median(err(r, "spectral") for r in cell(l, big))
         out(@sprintf("λ = %.2f: moment fit %.3f, spectral %.3f, ratio %.2f", l, a, b, b / a))
     end
+    if haskey(rows[1], "hmm_ppc_p")
+        out("\n## Box's loop: lag-2 predictive check, logs out of $(length(cell(lams[1], big))) with p < .05\n")
+        out("| λ | N | Markov-chain reading rejected | fitted hidden-state model rejected |")
+        out("|---|---|---|---|")
+        for l in lams, N in Ns
+            c = cell(l, N)
+            out("| $l | $N | $(count(r -> num(r["markov_ppc_p"]) < 0.05, c)) | $(count(r -> num(r["hmm_ppc_p"]) < 0.05, c)) |")
+        end
+    end
     ll = [num(r["moment_em_ll"]) - num(r["em_random_ll"]) for r in rows if num(r["lam"]) > 0]
     out(@sprintf("\nLog-likelihood, ours minus random-start EM (λ > 0): ≥ −1 nat in %d/%d logs, median %.2f.\n",
                  count(>=(-1), ll), length(ll), median(ll)))

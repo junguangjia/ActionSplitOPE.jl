@@ -28,7 +28,7 @@ export SteerSystem, load_system, emissions, mean_outcome, simulate, hidden_stati
        letter, action, outcome, logseed,
        MEM1, ALWAYS_CREDIT, NEVER_CREDIT, policy_value, policy_values, behavior_value,
        em, em_random_starts, window_counts, moment_fit, spectral_fit,
-       markov_planner_pick, lag2_ppc,
+       markov_planner_pick, lag2_ppc, hmm_ppc,
        gibbs, vi_fit, vi_draws, values_of_draws, split_rhat,
        fisher_info, rank_certificate,
        compare_log, compare_columns, bayes_chain, bayes_aux, bayes_summary, BAYES_COLUMNS,

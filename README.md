@@ -43,7 +43,8 @@ Every log has its own seed, so the results do not depend on the number of thread
 - `src/momentfit.jl`: window counts and the minimum-distance fit (Levenberg–Marquardt)
 - `src/spectral.jl`: three-view spectral baseline (Anandkumar et al. 2012; Azizzadenesheli et al. 2016)
 - `src/em.jl`: EM, and EM from random starts (baseline)
-- `src/markov.jl`: the planner that reads the log as a Markov chain, and a lag-2 check of that reading
+- `src/markov.jl`: the planner that reads the log as a Markov chain, and the lag-2 predictive check
+  (for that reading and for the fitted hidden-state model)
 - `src/bayes.jl`: Gibbs sampler (forward filtering, backward sampling) and mean-field VI
 - `src/exact.jl`: Fisher information in high precision and the rank certificate in exact rationals
 - `data/desk.toml`: the test system
@@ -71,6 +72,10 @@ Logs out of 40 (N = 80,000) where the chosen policy is within .01 of the best:
   (median .107 vs .160 at λ = .08).
 - At λ = 0 the value is not identified. The Gibbs 90% interval for V(always credit) covers the truth in 19/20 logs
   (median width .40); mean-field VI covers it in 0/20 (median width .04), so VI looks sure when it should not.
+- Model criticism (Box's loop): a lag-2 posterior predictive check rejects the Markov-chain reading of the log
+  (p < .05) in 15/37/40/40 of 40 logs at N = 80,000 and λ = .04/.08/.16/.32, but only 2/40 at λ = 0, where the log
+  really is a Markov chain in the letters. The same check on the fitted hidden-state model (moment fit + EM) rejects
+  0–2 of 40 logs in every setting.
 - Exact Fisher information about V grows like λ² with steering and λ⁴ without (slopes 1.994 and 4.000).
 
 The full tables are in `results/summary.md`.

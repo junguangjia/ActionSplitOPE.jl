@@ -81,3 +81,18 @@ function lag2_ppc(rng::AbstractRNG, x::Vector{Int}; reps::Int = 100)
     end
     return (hits + 1) / (reps + 1)
 end
+
+"""
+    hmm_ppc(rng, x, pis, F, λ; reps = 100)
+
+The same lag-2 check for a fitted hidden-state model: each replicate log is simulated from the plug-in fit
+(π_0, π_1, F, λ), so the behavior is part of the replicate. Returns (hits + 1) / (reps + 1).
+"""
+function hmm_ppc(rng::AbstractRNG, x::Vector{Int}, pis::AbstractMatrix, F::AbstractMatrix, λ::Real; reps::Int = 100)
+    Gobs = lag2_G(x)
+    hits = 0
+    for _ in 1:reps
+        lag2_G(simulate(rng, pis, F, λ, length(x))) >= Gobs && (hits += 1)
+    end
+    return (hits + 1) / (reps + 1)
+end
