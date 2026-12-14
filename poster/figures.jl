@@ -61,7 +61,7 @@ bay = read_table(bayfile)
 sort!(bay; by = r -> num(r["vi_mean"]))
 truth = num(bay[1]["true_v1"])
 n = length(bay)
-lam0 = @pgf Axis({"scale only axis", width = "10.5in", height = "2.15in", xmin = 0.40, xmax = 0.95,
+lam0 = @pgf Axis({"scale only axis", width = "10.35in", height = "2.03in", xmin = 0.40, xmax = 0.95,
                   ymin = -0.8, ymax = n - 0.2, "axis y line" = "none", "axis x line*" = "bottom",
                   xtick = [0.4, 0.5, 0.6, 0.7, 0.8, 0.9], xticklabels = [".4", ".5", ".6", ".7", ".8", ".9"],
                   "tick label style" = {font = TICK}, "x tick style" = {"line width" = "1.5pt"},
@@ -72,11 +72,11 @@ lam0 = @pgf Axis({"scale only axis", width = "10.5in", height = "2.15in", xmin =
                                     "legend columns" = 3, "/tikz/every even column/.append style" = "{column sep=0.3in}"}})
 for (i, r) in enumerate(bay)
     y = i - 1
-    push!(lam0, @pgf Plot({draw = "asNavy", "line width" = "4.5pt", "forget plot" = i > 1, no_marks},
-                          Coordinates([num(r["gibbs_lo"]), num(r["gibbs_hi"])], [y + 0.17, y + 0.17])))
+    push!(lam0, @pgf Plot({draw = "asNavy", "line width" = "3.2pt", "forget plot" = i > 1, no_marks},
+                          Coordinates([num(r["gibbs_lo"]), num(r["gibbs_hi"])], [y + 0.2, y + 0.2])))
     i == 1 && push!(lam0, LegendEntry("Gibbs, full posterior"))
-    push!(lam0, @pgf Plot({draw = "asOrange", "line width" = "4.5pt", "forget plot" = i > 1, no_marks},
-                          Coordinates([num(r["vi_lo"]), num(r["vi_hi"])], [y - 0.17, y - 0.17])))
+    push!(lam0, @pgf Plot({draw = "asOrange", "line width" = "3.2pt", "forget plot" = i > 1, no_marks},
+                          Coordinates([num(r["vi_lo"]), num(r["vi_hi"])], [y - 0.2, y - 0.2])))
     i == 1 && push!(lam0, LegendEntry("mean-field VI"))
 end
 push!(lam0, @pgf Plot({draw = "black", dashed, "line width" = "2.2pt", no_marks}, Coordinates([truth, truth], [-0.8, n - 0.2])))

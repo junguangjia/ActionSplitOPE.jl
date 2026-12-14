@@ -37,6 +37,15 @@ The Markov-chain planner picks the worst policy (never credit) in 400/400 logs.
 
 Log-likelihood, ours minus random-start EM (λ > 0): ≥ −1 nat in 320/320 logs, median 0.90.
 
+## λ = 0: 90% interval for V(always credit)
+
+Gibbs covers the truth in 19/20 (median width 0.40), VI in 0/20 (0.04).
+
+| N | logs | R-hat < 1.1 | Gibbs width | Gibbs covers | Gibbs bad / near | EM bad | VI P ≥ .95 | VI bad | VI covers | VI width | check rejects | Markov bad |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| 20000 | 10 | 1.00 | 0.390 | 1.00 | 0.00 / 0.00 | 0.20 | 0.60 | 0.00 | 0.00 | 0.051 | 0.00 | 1.00 |
+| 80000 | 10 | 0.60 | 0.413 | 0.90 | 0.00 / 0.00 | 0.00 | 1.00 | 0.00 | 0.00 | 0.025 | 0.00 | 1.00 |
+
 ## Exact checks
 
 ```

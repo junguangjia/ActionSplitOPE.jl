@@ -69,7 +69,8 @@ Logs out of 40 (N = 80,000) where the chosen policy is within .01 of the best:
   worst policy (never credit, .274) in 400/400 logs.
 - The moment fit alone has 1.4–2× smaller error than spectral in V(always credit)
   (median .107 vs .160 at λ = .08).
-- At λ = 0 the value is not identified (`scripts/bayes.jl` compares the Gibbs and VI intervals there).
+- At λ = 0 the value is not identified. The Gibbs 90% interval for V(always credit) covers the truth in 19/20 logs
+  (median width .40); mean-field VI covers it in 0/20 (median width .04), so VI looks sure when it should not.
 - Exact Fisher information about V grows like λ² with steering and λ⁴ without (slopes 1.994 and 4.000).
 
 The full tables are in `results/summary.md`.
